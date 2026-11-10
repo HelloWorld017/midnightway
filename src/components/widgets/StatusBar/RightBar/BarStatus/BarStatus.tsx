@@ -55,15 +55,12 @@ type BarStatusItemNetworkProps = { item: BarStatusItemType & { kind: 'network' }
 const BarStatusItemNetwork = ({ item }: BarStatusItemNetworkProps) => {
   const networkUsage = useNetworkUsage();
   const { icon: networkIcon } = useNetworkState();
+  const onClick = useToolkitPopup('network', 'right');
   return (
-    <>
-      {networkUsage !== null && (
-        <div css={styles.statusItemStyle}>
-          <span css={styles.statusIconStyle}>{networkIcon}</span>
-          {item.visibility === 'full' && networkUsage}
-        </div>
-      )}
-    </>
+    <button css={styles.statusItemStyle} type="button" aria-label="Internet" onClick={onClick}>
+      <span css={styles.statusIconStyle}>{networkIcon}</span>
+      {item.visibility === 'full' && networkUsage}
+    </button>
   );
 };
 

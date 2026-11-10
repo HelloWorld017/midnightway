@@ -5,6 +5,8 @@ import { SizeAnimated } from '@/components/common/SizeAnimated';
 import { SurfaceProvider } from '@/components/common/ThemeProvider';
 import { Transition } from '@/components/common/Transition';
 import { useInvokeRepo } from '@/hooks/useRepo';
+import { BluetoothPopup } from './Popup/Connections/BluetoothPopup';
+import { NetworkPopup } from './Popup/Connections/NetworkPopup';
 import { Main } from './Popup/Main/Main';
 import { Notifications } from './Popup/Notifications/Notifications';
 import { PowerMenuPopup } from './Popup/PowerMenu/PowerMenu';
@@ -22,6 +24,8 @@ const popups: Record<ToolkitKind, { component: ComponentType<{ width: string }>;
     'tray': { component: Tray, width: 20 },
     'notifications': { component: Notifications, width: 36 },
     'power-menu': { component: PowerMenuPopup, width: 20 },
+    'network': { component: NetworkPopup, width: 34 },
+    'bluetooth': { component: BluetoothPopup, width: 34 },
   };
 
 export const Toolkit = ({ popup, isLeaving }: { popup: ToolkitPopup; isLeaving: boolean }) => {

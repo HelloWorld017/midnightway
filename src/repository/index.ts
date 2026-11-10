@@ -4,6 +4,7 @@ import AstalMpris from 'gi://AstalMpris';
 import AstalNotifd from 'gi://AstalNotifd';
 import AstalTray from 'gi://AstalTray';
 import AstalWp from 'gi://AstalWp';
+import { bluetoothRepository } from './bluetooth';
 import { controlCenterRepository } from './controlCenter';
 import { networkRepository } from './network';
 import { overlayRepository } from './overlay';
@@ -22,6 +23,10 @@ const trayRepository = AstalTray.get_default();
 export const repositoryImpl = {
   get battery() {
     return batteryRepository;
+  },
+
+  get bluetooth() {
+    return bluetoothRepository;
   },
 
   get controlCenter() {

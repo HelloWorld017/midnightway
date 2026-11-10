@@ -1,5 +1,6 @@
 import { RenderArea } from '@/components/common/RenderArea';
 import * as commonStyles from '../index.css';
+import { BarBluetooth } from './BarBluetooth';
 import { BarNotification } from './BarNotification';
 import { BarPower } from './BarPower';
 import { BarStatus } from './BarStatus';
@@ -15,6 +16,7 @@ export const RightBar = (props: RightBarProps) => (
   >
     <BarTray />
     <BarStatus />
+    <BarBluetooth />
     <BarNotification />
     <BarPower />
   </RenderArea>

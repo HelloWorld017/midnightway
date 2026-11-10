@@ -9,12 +9,13 @@ export const BarNotification = () => {
   const onClick = useToolkitPopup('notifications', 'right');
   return (
     <button
-      css={styles.notificationIconStyle(!!notificationLength)}
+      css={styles.notificationIconStyle}
       type="button"
       aria-label="Notifications"
       onClick={onClick}
     >
       <IconBell />
+      {!!notificationLength && <span css={styles.badgeStyle}>{notificationLength}</span>}
     </button>
   );
 };

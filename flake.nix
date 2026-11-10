@@ -58,6 +58,7 @@
       deps = [
         astalPkgs.astal4
         astalPkgs.battery
+        astalPkgs.bluetooth
         astalPkgs.hyprland
         astalPkgs.io
         astalPkgs.mpris

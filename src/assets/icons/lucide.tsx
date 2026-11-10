@@ -8,6 +8,7 @@ import {
   BatteryMediumIcon,
   BatteryWarningIcon,
   BellIcon,
+  BluetoothIcon,
   CalendarIcon,
   ChevronDownIcon,
   ChevronUpIcon,
@@ -36,6 +37,7 @@ import {
   MoonStarIcon,
   NetworkIcon,
   PowerIcon,
+  RefreshCwIcon,
   RewindIcon,
   RotateCcwIcon,
   RouteOffIcon,
@@ -68,6 +70,7 @@ export const IconBatteryLow = wrapLucideComponent(BatteryLowIcon);
 export const IconBatteryMedium = wrapLucideComponent(BatteryMediumIcon);
 export const IconBatteryWarning = wrapLucideComponent(BatteryWarningIcon);
 export const IconBell = wrapLucideComponent(BellIcon);
+export const IconBluetooth = wrapLucideComponent(BluetoothIcon);
 export const IconCalendar = wrapLucideComponent(CalendarIcon);
 export const IconChevronDown = wrapLucideComponent(ChevronDownIcon);
 export const IconChevronUp = wrapLucideComponent(ChevronUpIcon);
@@ -96,6 +99,7 @@ export const IconLogOut = wrapLucideComponent(LogOutIcon);
 export const IconMoonStar = wrapLucideComponent(MoonStarIcon);
 export const IconNetwork = wrapLucideComponent(NetworkIcon);
 export const IconPower = wrapLucideComponent(PowerIcon);
+export const IconRefreshCw = wrapLucideComponent(RefreshCwIcon);
 export const IconRewind = wrapLucideComponent(RewindIcon);
 export const IconRotateCcw = wrapLucideComponent(RotateCcwIcon);
 export const IconRouteOff = wrapLucideComponent(RouteOffIcon);

@@ -6,7 +6,14 @@ export type OverlayItem =
   | { kind: 'toolkit'; popup: ToolkitPopup }
   | { kind: 'notificationBubbles'; state: NotificationBubblesState };
 
-export type ToolkitKind = 'main' | 'sound' | 'tray' | 'notifications' | 'power-menu';
+export type ToolkitKind =
+  | 'main'
+  | 'sound'
+  | 'tray'
+  | 'notifications'
+  | 'power-menu'
+  | 'network'
+  | 'bluetooth';
 export type ToolkitPopup = {
   kind: ToolkitKind;
   anchor: 'left' | 'center' | 'right';

@@ -1,3 +1,4 @@
+import { IconBluetooth } from '@/assets/icons';
 import { repo } from '@/bridge/repository';
 import { useNetworkState } from '@/components/widgets/StatusBar/hooks/useNetworkState';
 import { useLatestCallback } from '@/hooks/useLatestCallback';
@@ -15,6 +16,9 @@ import type { ControlCenterItem as ControlCenterItemType } from '@/config/schema
 defineI18n(
   yaml => yaml`
   # scope: controlCenter
+  bluetooth: 'Bluetooth'
+  bluetoothOn: 'On'
+  bluetoothOff: 'Off'
   network: 'Network'
   silentMode: 'Silent Mode'
 `,
@@ -24,6 +28,8 @@ type ControlCenterItemNetworkProps = { item: ControlCenterItemType & { kind: 'ne
 const ControlCenterItemNetwork = ({ item }: ControlCenterItemNetworkProps) => {
   const { ts } = useI18n();
   const { isConnected, icon, text } = useNetworkState();
+  const wifi = useRepo(repo.network.wifiEnabled);
+  const invoke = useInvokeRepo();
   const toggleItem = useMemo(
     (): ControlCenterItemType & { kind: 'toggle' } => ({
       id: item.id,
@@ -43,7 +49,43 @@ const ControlCenterItemNetwork = ({ item }: ControlCenterItemNetworkProps) => {
       item={toggleItem}
       icon={icon}
       state={isConnected}
-      onToggle={() => {}}
+      onToggle={() => {
+        if (wifi === isConnected) {
+          void invoke(repo.network.$invokeMethod('setWifiEnabled', !wifi));
+        }
+      }}
+    />
+  );
+};
+
+const ControlCenterItemBluetooth = ({
+  item,
+}: {
+  item: ControlCenterItemType & { kind: 'bluetooth' };
+}) => {
+  const { ts } = useI18n();
+  const state = useRepo(repo.bluetooth.state);
+  const invoke = useInvokeRepo();
+  const toggleItem = useMemo(
+    (): ControlCenterItemType & { kind: 'toggle' } => ({
+      id: item.id,
+      kind: 'toggle',
+      icon: '',
+      title: state?.powered ? ts(ts.controlCenter.bluetoothOn) : ts(ts.controlCenter.bluetoothOff),
+      description: ts(ts.controlCenter.bluetooth),
+      activateCommand: '',
+      deactivateCommand: '',
+      state: { kind: 'default', defaultState: false },
+    }),
+    [item.id, state?.powered],
+  );
+
+  return (
+    <ControlCenterItemToggle
+      item={toggleItem}
+      icon={<IconBluetooth />}
+      state={state?.powered ?? false}
+      onToggle={next => void invoke(repo.bluetooth.$invokeMethod('setPowered', next))}
     />
   );
 };
@@ -123,5 +165,5 @@ export const ControlCenterItem = ({ item }: { item: ControlCenterItemType }) =>
     .with({ kind: 'network' }, network => <ControlCenterItemNetwork item={network} />)
     .with({ kind: 'silent' }, silent => <ControlCenterItemSilent item={silent} />)
     .with({ kind: 'volume-slider' }, volume => <ControlCenterItemVolumeSlider item={volume} />)
-    .with({ kind: 'bluetooth' }, _ => <>{/* TODO */}</>)
+    .with({ kind: 'bluetooth' }, bluetooth => <ControlCenterItemBluetooth item={bluetooth} />)
     .exhaustive();
