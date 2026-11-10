@@ -77,7 +77,7 @@ const ControlCenterItemBluetooth = ({
       deactivateCommand: '',
       state: { kind: 'default', defaultState: false },
     }),
-    [item.id, state?.powered],
+    [item.id, state?.powered, ts],
   );
 
   return (

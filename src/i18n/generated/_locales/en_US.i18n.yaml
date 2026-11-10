@@ -10,6 +10,9 @@ notification.notification: Notification
 notification.noNotification: No notifications.
 notification.clearAll: Clear All
 calendar.input: "{year} / {month}"
+controlCenter.bluetooth: Bluetooth
+controlCenter.bluetoothOn: On
+controlCenter.bluetoothOff: Off
 controlCenter.network: Network
 controlCenter.silentMode: Silent Mode
 controlCenter.slideTo: Slide to {action}
@@ -18,3 +21,44 @@ controlCenter.powerReboot: Reboot
 controlCenter.powerSuspend: Suspend
 controlCenter.sessionLogoff: Log Off
 controlCenter.sessionLock: Lock
+bluetoothPopup.connected: Connected
+bluetoothPopup.connecting: Connecting
+bluetoothPopup.paired: Paired
+bluetoothPopup.notPaired: Not paired
+bluetoothPopup.connect: Connect
+bluetoothPopup.disconnect: Disconnect
+bluetoothPopup.remove: Remove
+bluetoothPopup.pairing: Bluetooth pairing
+bluetoothPopup.enterCode: "Enter this code on the device: {code}"
+bluetoothPopup.confirmCode: Confirm code {code}
+bluetoothPopup.allowPairing: Allow pairing?
+bluetoothPopup.pin: PIN code
+bluetoothPopup.passkey: Passkey
+bluetoothPopup.close: Close
+bluetoothPopup.cancel: Cancel
+bluetoothPopup.confirm: Confirm
+bluetoothPopup.title: Bluetooth
+bluetoothPopup.on: On
+bluetoothPopup.off: Off
+bluetoothPopup.scan: Scan
+bluetoothPopup.stopScan: Stop scan
+bluetoothPopup.noAdapter: No Bluetooth adapter
+bluetoothPopup.poweredOff: Bluetooth is off
+bluetoothPopup.noDevices: No devices found
+networkPopup.connected: Connected
+networkPopup.secured: Secured
+networkPopup.open: Open
+networkPopup.connect: Connect
+networkPopup.disconnect: Disconnect
+networkPopup.enterPassword: Enter password
+networkPopup.title: Internet
+networkPopup.wifiOn: Wi-Fi On
+networkPopup.wifiOff: Wi-Fi Off
+networkPopup.connection: Connection
+networkPopup.download: Download
+networkPopup.upload: Upload
+networkPopup.poweredOff: Wi-Fi is off
+networkPopup.noNetworks: No networks found
+networkPopup.connectTo: Connect to {ssid}
+networkPopup.password: Password
+networkPopup.cancel: Cancel

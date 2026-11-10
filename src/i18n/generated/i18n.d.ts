@@ -7,11 +7,67 @@ declare module '@simplei18n/core' {
   }
 
   interface TranslationMap {
+    bluetoothPopup: {
+      /** Allow pairing? */
+      allowPairing: TranslationDescriptor<{ interpolations: never, tags: never }>;
+      /** Cancel */
+      cancel: TranslationDescriptor<{ interpolations: never, tags: never }>;
+      /** Close */
+      close: TranslationDescriptor<{ interpolations: never, tags: never }>;
+      /** Confirm */
+      confirm: TranslationDescriptor<{ interpolations: never, tags: never }>;
+      /** Confirm code {code} */
+      confirmCode: TranslationDescriptor<{ interpolations: "code", tags: never }>;
+      /** Connect */
+      connect: TranslationDescriptor<{ interpolations: never, tags: never }>;
+      /** Connected */
+      connected: TranslationDescriptor<{ interpolations: never, tags: never }>;
+      /** Connecting */
+      connecting: TranslationDescriptor<{ interpolations: never, tags: never }>;
+      /** Disconnect */
+      disconnect: TranslationDescriptor<{ interpolations: never, tags: never }>;
+      /** Enter this code on the device: {code} */
+      enterCode: TranslationDescriptor<{ interpolations: "code", tags: never }>;
+      /** No Bluetooth adapter */
+      noAdapter: TranslationDescriptor<{ interpolations: never, tags: never }>;
+      /** No devices found */
+      noDevices: TranslationDescriptor<{ interpolations: never, tags: never }>;
+      /** Not paired */
+      notPaired: TranslationDescriptor<{ interpolations: never, tags: never }>;
+      /** Off */
+      off: TranslationDescriptor<{ interpolations: never, tags: never }>;
+      /** On */
+      on: TranslationDescriptor<{ interpolations: never, tags: never }>;
+      /** Paired */
+      paired: TranslationDescriptor<{ interpolations: never, tags: never }>;
+      /** Bluetooth pairing */
+      pairing: TranslationDescriptor<{ interpolations: never, tags: never }>;
+      /** Passkey */
+      passkey: TranslationDescriptor<{ interpolations: never, tags: never }>;
+      /** PIN code */
+      pin: TranslationDescriptor<{ interpolations: never, tags: never }>;
+      /** Bluetooth is off */
+      poweredOff: TranslationDescriptor<{ interpolations: never, tags: never }>;
+      /** Remove */
+      remove: TranslationDescriptor<{ interpolations: never, tags: never }>;
+      /** Scan */
+      scan: TranslationDescriptor<{ interpolations: never, tags: never }>;
+      /** Stop scan */
+      stopScan: TranslationDescriptor<{ interpolations: never, tags: never }>;
+      /** Bluetooth */
+      title: TranslationDescriptor<{ interpolations: never, tags: never }>;
+    };
     calendar: {
       /** {year} / {month} */
       input: TranslationDescriptor<{ interpolations: "month" | "year", tags: never }>;
     };
     controlCenter: {
+      /** Bluetooth */
+      bluetooth: TranslationDescriptor<{ interpolations: never, tags: never }>;
+      /** Off */
+      bluetoothOff: TranslationDescriptor<{ interpolations: never, tags: never }>;
+      /** On */
+      bluetoothOn: TranslationDescriptor<{ interpolations: never, tags: never }>;
       /** Network */
       network: TranslationDescriptor<{ interpolations: never, tags: never }>;
       /** Connected */
@@ -40,6 +96,42 @@ declare module '@simplei18n/core' {
       silentMode: TranslationDescriptor<{ interpolations: never, tags: never }>;
       /** Slide to {action} */
       slideTo: TranslationDescriptor<{ interpolations: "action", tags: never }>;
+    };
+    networkPopup: {
+      /** Cancel */
+      cancel: TranslationDescriptor<{ interpolations: never, tags: never }>;
+      /** Connect */
+      connect: TranslationDescriptor<{ interpolations: never, tags: never }>;
+      /** Connect to {ssid} */
+      connectTo: TranslationDescriptor<{ interpolations: "ssid", tags: never }>;
+      /** Connected */
+      connected: TranslationDescriptor<{ interpolations: never, tags: never }>;
+      /** Connection */
+      connection: TranslationDescriptor<{ interpolations: never, tags: never }>;
+      /** Disconnect */
+      disconnect: TranslationDescriptor<{ interpolations: never, tags: never }>;
+      /** Download */
+      download: TranslationDescriptor<{ interpolations: never, tags: never }>;
+      /** Enter password */
+      enterPassword: TranslationDescriptor<{ interpolations: never, tags: never }>;
+      /** No networks found */
+      noNetworks: TranslationDescriptor<{ interpolations: never, tags: never }>;
+      /** Open */
+      open: TranslationDescriptor<{ interpolations: never, tags: never }>;
+      /** Password */
+      password: TranslationDescriptor<{ interpolations: never, tags: never }>;
+      /** Wi-Fi is off */
+      poweredOff: TranslationDescriptor<{ interpolations: never, tags: never }>;
+      /** Secured */
+      secured: TranslationDescriptor<{ interpolations: never, tags: never }>;
+      /** Internet */
+      title: TranslationDescriptor<{ interpolations: never, tags: never }>;
+      /** Upload */
+      upload: TranslationDescriptor<{ interpolations: never, tags: never }>;
+      /** Wi-Fi Off */
+      wifiOff: TranslationDescriptor<{ interpolations: never, tags: never }>;
+      /** Wi-Fi On */
+      wifiOn: TranslationDescriptor<{ interpolations: never, tags: never }>;
     };
     notification: {
       /** Clear All */

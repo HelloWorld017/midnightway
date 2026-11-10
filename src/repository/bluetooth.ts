@@ -73,26 +73,30 @@ const callBluez = wrapGioAsync(
   }),
 );
 
+export type BluetoothDevice = {
+  address: string;
+  name: string;
+  connected: boolean;
+  connecting: boolean;
+  paired: boolean;
+  battery: number;
+};
+
+export type BluetoothPrompt = {
+  kind: 'pin' | 'passkey' | 'confirm' | 'display';
+  device: string;
+  code?: string;
+};
+
 const bluetooth = AstalBluetooth.get_default() as Bluetooth;
 const state = writable({
   powered: false,
   available: false,
   discovering: false,
-  devices: [] as {
-    address: string;
-    name: string;
-    connected: boolean;
-    connecting: boolean;
-    paired: boolean;
-    battery: number;
-  }[],
+  devices: [] as BluetoothDevice[],
 });
 const error = writable<string | null>(null);
-const prompt = writable<{
-  kind: 'pin' | 'passkey' | 'confirm' | 'display';
-  device: string;
-  code?: string;
-} | null>(null);
+const prompt = writable<BluetoothPrompt | null>(null);
 let deviceSignals: (() => void)[] = [];
 let adapterSignal: (() => void) | null = null;
 let pending: Gio.DBusMethodInvocation | null = null;

@@ -35,7 +35,7 @@ type Usage = {
 };
 
 const network = AstalNetwork.get_default();
-type WifiAccessPoint = {
+export type WifiAccessPoint = {
   path: string;
   ssid: string;
   strength: number;
