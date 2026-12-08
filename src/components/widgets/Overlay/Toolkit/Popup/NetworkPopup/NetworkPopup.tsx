@@ -80,11 +80,13 @@ export const NetworkPopup = ({ width }: { width: string }) => {
           </span>
         </div>
       </div>
+
       {error && (
         <p css={styles.errorStyle} role="alert">
           {error}
         </p>
       )}
+
       {!wifi ? (
         <p css={popupStyles.emptyStyle}>{t(t.networkPopup.poweredOff)}</p>
       ) : points.length === 0 ? (

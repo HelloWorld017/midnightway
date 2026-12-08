@@ -61,7 +61,7 @@ const updateAccessPoints = () => {
         ssid: point.ssid!,
         strength: point.strength,
         secured: point.requires_password,
-        saved: point.get_connections().length > 0,
+        saved: point.has_saved_connection(),
         connected: point.get_path() === wifi?.active_access_point?.get_path(),
       }))
       .sort((a, b) => Number(b.connected) - Number(a.connected) || b.strength - a.strength),
