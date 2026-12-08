@@ -104,6 +104,7 @@ export const titleStyle = (theme: Theme) => css`
   font-family: ${theme.fonts.content};
   line-height: 1.6rem;
   letter-spacing: -0.02em;
+  overflow-wrap: break-word;
 `;
 
 export const descriptionStyle = (theme: Theme) => css`
@@ -113,6 +114,7 @@ export const descriptionStyle = (theme: Theme) => css`
   line-height: 1.2rem;
   letter-spacing: -0.02em;
   white-space: pre-line;
+  overflow-wrap: break-word;
 
   a {
     position: relative;
