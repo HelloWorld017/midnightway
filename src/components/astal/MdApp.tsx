@@ -127,10 +127,7 @@ export const MdApp = ({ monitor }: { monitor: Gdk.Monitor }) => {
     cancelOverlayClose();
     renderAreas.overlay = [];
     overlayWindowRef.current?.hide();
-    if (overlayWebViewRef.current) {
-      overlayContainer.remove_overlay(overlayWebViewRef.current);
-      overlayWebViewRef(null);
-    }
+    // Keep the WebView for reuse: recreating it retains WebKit graphics resources.
     overlayBlur.setAreas([]);
     overlayBridgeRef.current?.zygoteRelease({ id: 'overlay' });
     overlayBridgeRef.current = null;
@@ -197,11 +194,19 @@ export const MdApp = ({ monitor }: { monitor: Gdk.Monitor }) => {
               .with('overlay', () => overlayWindowRef.current)
               .otherwise(() => null);
 
-            if (targetWindow) {
+            if (targetWindow && !overlayWebViewRef.current) {
               const webView = new WebKit.WebView({
                 hexpand: true,
                 vexpand: true,
                 relatedView: self,
+              });
+              webView.connect('close', closedWebView => {
+                if (overlayWebViewRef.current === closedWebView) {
+                  overlayWebViewRef(null);
+                }
+                if (closedWebView.get_parent() === overlayContainer) {
+                  overlayContainer.remove_overlay(closedWebView);
+                }
               });
               overlayWebViewRef(webView);
               overlayContainer.add_overlay(webView);

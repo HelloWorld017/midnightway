@@ -52,31 +52,55 @@ createRoot(document.querySelector('main')!).render(
 
 // Register Zygote
 // > To reduce parse overhead, as it is the critical path when creating overlay.
-const children = new Map<string, Root>();
+type Child = {
+  window: Window;
+  root: Root | null;
+  cache: ReturnType<typeof createCache> | null;
+};
+const children = new Map<string, Child>();
+
+const releaseChild = (child: Child) => {
+  child.root?.unmount();
+  child.root = null;
+  child.cache?.sheet.flush();
+  child.cache = null;
+};
+
 registerImplementations({
   zygoteFork({ id, initParams }) {
-    const childWindow = window.open(`about:blank?${id}`, '');
-    if (!childWindow) {
-      return;
+    let child = children.get(id);
+    if (!child || child.window.closed) {
+      const childWindow = window.open(`about:blank?${id}`, '');
+      if (!childWindow) {
+        return;
+      }
+      child = { window: childWindow, root: null, cache: null };
+      children.set(id, child);
     }
 
-    const root = createRoot(childWindow.document.body);
+    releaseChild(child);
+    const root = createRoot(child.window.document.body);
     const cache = createCache({
       key: id,
-      container: childWindow.document.head,
+      container: child.window.document.head,
     });
 
-    children.set(id, root);
+    child.root = root;
+    child.cache = cache;
     root.render(
       <CacheProvider value={cache}>
-        <RootProvider window={childWindow}>
+        <RootProvider window={child.window}>
           <App init={initParams} />
         </RootProvider>
       </CacheProvider>,
     );
   },
   zygoteRelease({ id }) {
-    children.get(id)?.unmount();
-    children.delete(id);
+    const child = children.get(id);
+    if (!child) {
+      return;
+    }
+
+    releaseChild(child);
   },
 });
