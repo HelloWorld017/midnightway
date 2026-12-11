@@ -1,0 +1,27 @@
+Keep the connection array inside native code: GJS releases the elements of a
+transfer-full GPtrArray separately, then unrefs the array, whose free function
+also unrefs those elements. Expose only the saved-connection check to bindings.
+
+--- a/src/accesspoint.vala
++++ b/src/accesspoint.vala
+@@ -14,12 +14,19 @@
+     public NM.80211ApSecurityFlags rsn_flags { get { return ap.rsn_flags; } }
+     public NM.80211ApSecurityFlags wpa_flags { get { return ap.wpa_flags; } }
+ 
+-    public GenericArray<NM.RemoteConnection> get_connections() {
++    // Keep this private: GJS can unref the elements twice when receiving this
++    // transfer-full GPtrArray, whose free function already unrefs its elements.
++    private GenericArray<NM.RemoteConnection> get_connections() {
+         return (GenericArray<NM.RemoteConnection>)ap.filter_connections(
+             wifi.device.client.connections
+         );
+     }
+ 
++    public bool has_saved_connection() {
++        var connections = get_connections();
++        return connections.length > 0;
++    }
++
+     public string get_path() {
+         return ap.get_path();
+     }

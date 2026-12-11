@@ -58,10 +58,15 @@
       deps = [
         astalPkgs.astal4
         astalPkgs.battery
+        astalPkgs.bluetooth
         astalPkgs.hyprland
         astalPkgs.io
         astalPkgs.mpris
-        astalPkgs.network
+        (astalPkgs.network.overrideAttrs (old: {
+          patches = (old.patches or []) ++ [
+            ./patches/astal-network-connection-ownership.patch
+          ];
+        }))
         (astalPkgs.notifd.overrideAttrs(oldAttrs: {
           patches = [
             ./patches/astal-notifd-images.patch

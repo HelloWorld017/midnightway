@@ -1,6 +1,6 @@
 {
   "name": "midnightway",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "description": "Yet another astal-based wayland bar, dock, and panels",
   "keywords": [
     "astal",
@@ -14,7 +14,7 @@
     "build": "pnpm build:renderer && pnpm build:shell",
     "build:renderer": "vite build",
     "build:shell": "vite build --mode shell",
-    "dev": "pnpm build && LD_PRELOAD=\"$EXTERN_GTK4_LAYER_SHELL\" GSK_RENDERER=ngl gjs -m dist/index.js",
+    "dev": "pnpm build && LD_PRELOAD=\"$EXTERN_GTK4_LAYER_SHELL\" gjs -m dist/index.js",
     "dev:inspect": "pnpm dev --inspect",
     "generate": "pnpm run generate:clean && pnpm run generate:gir && pnpm run generate:i18n",
     "generate:clean": "rm -rf src/definitions/girs",
